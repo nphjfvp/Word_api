@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Venice for Word</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <link rel="stylesheet" href="taskpane.css" />
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <select id="model" aria-label="Modell" title="Modell"></select>
+    <select id="web" aria-label="Websuche" title="Venice-Websuche">
+      <option value="off">Web aus</option>
+      <option value="auto">Web auto</option>
+      <option value="on">Web an</option>
+    </select>
+    <button id="track" class="toggle" aria-pressed="false" title="Änderungen nachverfolgen (Track Changes)">Nachverfolgen</button>
+    <button id="newChat" title="Neuer Chat" aria-label="Neuer Chat">＋</button>
+    <button id="settingsBtn" title="Einstellungen" aria-label="Einstellungen">⚙</button>
+  </header>
+
+  <div id="notice" role="status" hidden></div>
+
+  <section id="settings" hidden>
+    <h3>Einstellungen</h3>
+    <label>Venice-API-Schlüssel <input id="apiKey" type="password" autocomplete="off" placeholder="venice-…" /></label>
+    <label>API-Adresse <input id="baseUrl" type="text" placeholder="/venice" /></label>
+    <small>Standard „/venice“ nutzt den lokalen Proxy aus server.mjs. Direkt: https://api.venice.ai/api/v1</small>
+    <label>Bildmodell <select id="imageModel"></select></label>
+    <label>Eigene Anweisungen (gelten für jeden Chat)
+      <textarea id="instructions" rows="4" placeholder="z. B. Formeller Ton, Zitierstil APA, deutsche Rechtschreibung nach Duden …"></textarea>
+    </label>
+    <label>Eigene Skills – je Skill eine Zeile „/name: Anweisung“ (Folgezeilen gehören dazu)
+      <textarea id="skills" rows="5" placeholder="/nda-check: Prüfe diese NDA gegen unser Playbook: …"></textarea>
+    </label>
+    <label class="row"><input id="autoApprove" type="checkbox" /> Riskante Aktionen ohne Rückfrage ausführen</label>
+    <div class="row">
+      <button id="saveSettings" class="primary">Speichern</button>
+      <button id="clearHistory">Chatverläufe löschen</button>
+      <button id="closeSettings">Schließen</button>
+    </div>
+    <details><summary>Eingebaute Skills</summary><ul id="builtinList"></ul></details>
+  </section>
+
+  <main id="chat" aria-live="polite"></main>
+
+  <footer>
+    <div id="chips"></div>
+    <div id="slash" class="popup" hidden></div>
+    <div id="attachments"></div>
+    <div class="composer">
+      <button id="attach" title="Text- oder Bilddatei anhängen" aria-label="Datei anhängen">📎</button>
+      <input id="file" type="file" multiple hidden accept="text/*,image/*,.md,.csv,.json,.xml,.html,.txt" />
+      <textarea id="input" rows="3" placeholder="Frage zum Dokument oder Anweisung … (/ für Skills, Umschalt+Enter für neue Zeile)"></textarea>
+      <button id="send" class="primary">Senden</button>
+    </div>
+  </footer>
+</body>
+</html>

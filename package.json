@@ -1,0 +1,20 @@
+{
+  "name": "venice-for-word",
+  "version": "1.0.0",
+  "description": "Word-Add-in, das Word über die Venice-API per Chat steuert",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "node server.mjs",
+    "start": "office-addin-debugging start manifest.xml desktop --dev-server \"node server.mjs\" --dev-server-port 3000",
+    "start:web": "office-addin-debugging start manifest.xml web --dev-server \"node server.mjs\" --dev-server-port 3000",
+    "stop": "office-addin-debugging stop manifest.xml",
+    "validate": "office-addin-manifest validate manifest.xml",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "office-addin-debugging": "^7.0.1",
+    "office-addin-dev-certs": "^3.0.1",
+    "office-addin-manifest": "^3.0.1"
+  }
+}
